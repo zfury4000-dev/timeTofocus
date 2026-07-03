@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Foco & Performance — Sistema de foco com Técnica Pomodoro para máxima produtividade. 4 ciclos de 25 minutos com pausas estratégicas." />
+  <meta name="theme-color" content="#0a0a12" />
+  <title>Foco & Performance — Pomodoro Timer</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Background Cozy Viewport -->
+  <div id="background-viewport">
+    <div id="wp-layer-nebula" class="wallpaper-layer wp-nebula active"></div>
+    <div id="wp-layer-rain" class="wallpaper-layer wp-rain">
+      <canvas id="rain-canvas" class="rain-canvas"></canvas>
+    </div>
+    <div id="wp-layer-fireplace" class="wallpaper-layer wp-fireplace">
+      <canvas id="fireplace-canvas" class="fireplace-canvas"></canvas>
+    </div>
+    <div id="wp-layer-cafe" class="wallpaper-layer wp-cafe">
+      <canvas id="cafe-steam-canvas" class="cafe-steam-canvas"></canvas>
+    </div>
+    <div id="wp-layer-youtube" class="wallpaper-layer wp-youtube">
+      <div id="yt-player-container" class="wp-youtube-iframe-container"></div>
+    </div>
+  </div>
+
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header__logo">
+        <img src="favicon.svg" alt="" class="header__icon" aria-hidden="true" />
+        <h1 class="header__title">Time to Focus</h1>
+      </div>
+      <p class="header__subtitle">Sistema de Alta Performance</p>
+      <button id="btn-request-notification" class="btn-notification-badge" type="button">
+        🔔 Ativar Alertas de Foco
+      </button>
+    </header>
+
+    <!-- Setup Screen -->
+    <section id="setup-screen" class="glass-card setup-screen" aria-label="Configuração da sessão">
+      <h2 class="setup-screen__heading">📋 Planejamento de Foco</h2>
+
+      <div class="input-group">
+        <label for="task-input">Tarefa Principal</label>
+        <input type="text" id="task-input" class="input-field" placeholder="Ex: Desenvolver landing page do projeto"
+          autocomplete="off" autofocus />
+      </div>
+
+      <!-- Customizable Cycle Durations -->
+      <div class="input-group">
+        <label>Tempos do Ciclo (minutos)</label>
+        <div class="duration-inputs">
+          <div>
+            <label for="duration-focus" style="font-size: 0.62rem; color: var(--text-muted); margin-bottom: 0.25rem;">🎯
+              Foco</label>
+            <input type="number" id="duration-focus" class="input-field" value="25" min="1" max="180" />
+          </div>
+          <div>
+            <label for="duration-short" style="font-size: 0.62rem; color: var(--text-muted); margin-bottom: 0.25rem;">☕
+              Pausa C.</label>
+            <input type="number" id="duration-short" class="input-field" value="5" min="1" max="180" />
+          </div>
+          <div>
+            <label for="duration-long" style="font-size: 0.62rem; color: var(--text-muted); margin-bottom: 0.25rem;">🌿
+              Pausa L.</label>
+            <input type="number" id="duration-long" class="input-field" value="15" min="1" max="180" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Cozy Background Selection -->
+      <div class="input-group">
+        <label>Papel de Parede Cozy em Movimento</label>
+        <div class="wallpaper-selection">
+          <button type="button" class="wallpaper-btn active" data-wp="nebula">🌌 Aurora</button>
+          <button type="button" class="wallpaper-btn" data-wp="rain">🌧️ Chuva</button>
+          <button type="button" class="wallpaper-btn" data-wp="fireplace">🔥 Lareira</button>
+          <button type="button" class="wallpaper-btn" data-wp="cafe">☕ Café Lo-fi</button>
+        </div>
+      </div>
+
+      <!-- Music and YouTube integration -->
+      <div class="input-group media-setup-group">
+        <label>Música & Vídeo de Fundo</label>
+        <div class="preset-music-grid">
+          <button type="button" class="preset-music-btn active" data-preset="silent">🚫 Silencioso</button>
+          <button type="button" class="preset-music-btn" data-preset="lofi">🎧 Lofi Hip Hop</button>
+          <button type="button" class="preset-music-btn" data-preset="rain">🌧️ Chuva Suave</button>
+          <button type="button" class="preset-music-btn" data-preset="fireplace">🔥 Lareira Relax</button>
+        </div>
+        <div class="custom-yt-container">
+          <input type="text" id="custom-yt-input" class="input-field" placeholder="Ou insira link/ID do YouTube"
+            autocomplete="off" />
+        </div>
+        <div style="margin-top: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+          <input type="checkbox" id="chk-yt-wallpaper" style="cursor: pointer;" />
+          <label for="chk-yt-wallpaper"
+            style="display: inline; text-transform: none; font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); cursor: pointer; letter-spacing: normal;">
+            Usar vídeo do YouTube como papel de parede em movimento
+          </label>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Subtarefas por Ciclo <span
+            style="color: var(--text-muted); font-weight: 400; text-transform: none; letter-spacing: 0;">(opcional)</span></label>
+        <div class="subtask-inputs">
+          <div class="subtask-row">
+            <span class="subtask-row__label">1</span>
+            <input type="text" id="subtask-1" class="input-field" placeholder="Subtarefa do Ciclo 1"
+              autocomplete="off" />
+          </div>
+          <div class="subtask-row">
+            <span class="subtask-row__label">2</span>
+            <input type="text" id="subtask-2" class="input-field" placeholder="Subtarefa do Ciclo 2"
+              autocomplete="off" />
+          </div>
+          <div class="subtask-row">
+            <span class="subtask-row__label">3</span>
+            <input type="text" id="subtask-3" class="input-field" placeholder="Subtarefa do Ciclo 3"
+              autocomplete="off" />
+          </div>
+          <div class="subtask-row">
+            <span class="subtask-row__label">4</span>
+            <input type="text" id="subtask-4" class="input-field" placeholder="Subtarefa do Ciclo 4"
+              autocomplete="off" />
+          </div>
+        </div>
+      </div>
+
+      <button id="btn-start-session" class="btn-primary" type="button">
+        <span>🚀</span> Iniciar Sessão de Foco
+      </button>
+    </section>
+
+    <!-- Timer Screen -->
+    <section id="timer-screen" class="glass-card timer-screen" data-state="idle" data-phase="focus"
+      aria-label="Timer Pomodoro">
+      <!-- Phase Label -->
+      <div class="phase-label">
+        <span id="phase-tag" class="phase-label__tag" data-phase="focus">🎯 Foco Absoluto</span>
+        <span id="phase-task" class="phase-label__task"></span>
+      </div>
+
+      <!-- Timer Ring -->
+      <div class="timer-ring-container">
+        <svg class="timer-ring-svg" id="timer-ring-svg" viewBox="0 0 200 200" data-phase="focus">
+          <defs>
+            <linearGradient id="ringGradientFocus" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#7c3aed" />
+              <stop offset="100%" stop-color="#3b82f6" />
+            </linearGradient>
+            <linearGradient id="ringGradientBreak" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#10b981" />
+              <stop offset="100%" stop-color="#06b6d4" />
+            </linearGradient>
+            <linearGradient id="ringGradientLongBreak" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#06b6d4" />
+              <stop offset="100%" stop-color="#3b82f6" />
+            </linearGradient>
+          </defs>
+          <circle class="timer-ring__track" cx="100" cy="100" r="90" />
+          <circle class="timer-ring__glow" id="ring-glow" cx="100" cy="100" r="90" />
+          <circle class="timer-ring__progress" id="ring-progress" cx="100" cy="100" r="90" />
+        </svg>
+
+        <div class="timer-display">
+          <span id="timer-time" class="timer-display__time">25:00</span>
+          <span id="timer-cycle" class="timer-display__cycle">Ciclo 1 de 4</span>
+        </div>
+      </div>
+
+      <!-- Cycle Dots -->
+      <div class="cycle-dots" aria-label="Progresso dos ciclos">
+        <div class="cycle-dot active" id="dot-1" aria-label="Ciclo 1"></div>
+        <div class="cycle-dot" id="dot-2" aria-label="Ciclo 2"></div>
+        <div class="cycle-dot" id="dot-3" aria-label="Ciclo 3"></div>
+        <div class="cycle-dot" id="dot-4" aria-label="Ciclo 4"></div>
+      </div>
+
+      <!-- Controls -->
+      <div class="timer-controls">
+        <button id="btn-play" class="btn-control btn-control--start" type="button">
+          ▶ Iniciar
+        </button>
+        <button id="btn-pause" class="btn-control btn-control--pause" type="button" style="display: none;">
+          ⏸ Pausar
+        </button>
+        <button id="btn-reset" class="btn-control" type="button">
+          ↺ Reiniciar
+        </button>
+      </div>
+
+      <!-- Floating Media Widget Inside Timer Screen -->
+      <div class="media-widget">
+        <div class="media-widget__header">
+          <span class="media-widget__title">Música de Foco</span>
+          <span id="media-widget-source" class="media-widget__source">Silencioso</span>
+        </div>
+        <div class="media-widget__controls">
+          <button id="media-btn-play" class="media-widget__btn-play" type="button" title="Tocar / Pausar Música">
+            ▶
+          </button>
+          <div class="media-widget__volume-container">
+            <span id="media-vol-icon" class="media-widget__volume-icon" title="Mudar Mudo">🔊</span>
+            <input id="media-vol-slider" class="media-widget__slider" type="range" min="0" max="100" value="50" />
+          </div>
+        </div>
+
+        <!-- Quick Wallpaper Selector inside widget -->
+        <div class="quick-wallpaper">
+          <span class="quick-wallpaper__label">Papel de Parede</span>
+          <select id="quick-wp-select" class="quick-wallpaper__select">
+            <option value="nebula">🌌 Aurora</option>
+            <option value="rain">🌧️ Chuva na Janela</option>
+            <option value="fireplace">🔥 Lareira</option>
+            <option value="cafe">☕ Café Lo-fi</option>
+            <option value="youtube">📺 Fundo do YouTube</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Subtask Info -->
+      <div class="subtask-info">
+        <div class="subtask-info__heading">Subtarefas da Sessão</div>
+        <ul id="subtask-list" class="subtask-list"></ul>
+      </div>
+
+      <!-- Directives -->
+      <div class="directives-panel">
+        <div class="directives-panel__heading">🚀 Diretrizes de Alta Performance</div>
+        <div class="directive-item">
+          <span class="directive-item__icon">🔕</span>
+          <span>Silencie todas as notificações, feche abas irrelevantes e elimine qualquer fonte de interrupção externa
+            durante os 25 minutos de foco.</span>
+        </div>
+        <div class="directive-item">
+          <span class="directive-item__icon">🧠</span>
+          <span>Mantenha atenção exclusiva na subtarefa atual — cada pensamento desviado deve ser registrado em nota
+            rápida e retomado apenas na pausa.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Completion Screen -->
+    <section id="completion-screen" class="glass-card completion-screen" aria-label="Sessão concluída">
+      <div class="completion-screen__emoji">🏆</div>
+      <h2 class="completion-screen__title">Sessão Concluída!</h2>
+      <p class="completion-screen__message">
+        Você completou todos os 4 ciclos de foco e a pausa longa de 15 minutos com excelência.<br />
+        Sua sessão Pomodoro está <strong>100% finalizada</strong>. Você está pronto para a próxima atividade.
+      </p>
+
+      <div class="completion-stats">
+        <div class="stat-card">
+          <div class="stat-card__value">4</div>
+          <div class="stat-card__label">Ciclos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__value">130</div>
+          <div class="stat-card__label">Minutos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__value" id="stat-total-time">2h 10m</div>
+          <div class="stat-card__label">Tempo Total</div>
+        </div>
+      </div>
+
+      <button id="btn-new-session" class="btn-primary" type="button">
+        <span>🔄</span> Nova Sessão
+      </button>
+    </section>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
