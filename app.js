@@ -65,41 +65,42 @@
   // ── DOM References ────────────────────────────────────
   const dom = {
     // Screens
-    setupScreen:      document.getElementById('setup-screen'),
-    timerScreen:      document.getElementById('timer-screen'),
+    setupScreen: document.getElementById('setup-screen'),
+    timerScreen: document.getElementById('timer-screen'),
     completionScreen: document.getElementById('completion-screen'),
 
     // Setup Form
-    taskInput:          document.getElementById('task-input'),
+    taskInput: document.getElementById('task-input'),
     subtaskInputs: [
       document.getElementById('subtask-1'),
       document.getElementById('subtask-2'),
       document.getElementById('subtask-3'),
       document.getElementById('subtask-4'),
     ],
-    btnStartSession:    document.getElementById('btn-start-session'),
-    durationFocus:      document.getElementById('duration-focus'),
-    durationShort:      document.getElementById('duration-short'),
-    durationLong:       document.getElementById('duration-long'),
-    customYtInput:      document.getElementById('custom-yt-input'),
-    chkYtWallpaper:     document.getElementById('chk-yt-wallpaper'),
+    btnStartSession: document.getElementById('btn-start-session'),
+    durationFocus: document.getElementById('duration-focus'),
+    durationShort: document.getElementById('duration-short'),
+    durationLong: document.getElementById('duration-long'),
+    customYtInput: document.getElementById('custom-yt-input'),
+    chkYtWallpaper: document.getElementById('chk-yt-wallpaper'),
 
     // Notification Controls
     btnRequestNotification: document.getElementById('btn-request-notification'),
-    toastContainer:         document.getElementById('toast-container'),
+    toastContainer: document.getElementById('toast-container'),
 
     // Timer UI
-    phaseTag:           document.getElementById('phase-tag'),
-    phaseTask:          document.getElementById('phase-task'),
-    timerTime:          document.getElementById('timer-time'),
-    timerCycle:         document.getElementById('timer-cycle'),
-    ringProgress:       document.getElementById('ring-progress'),
-    ringGlow:           document.getElementById('ring-glow'),
-    ringSvg:            document.getElementById('timer-ring-svg'),
-    subtaskList:        document.getElementById('subtask-list'),
-    btnPlay:            document.getElementById('btn-play'),
-    btnPause:           document.getElementById('btn-pause'),
-    btnReset:           document.getElementById('btn-reset'),
+    phaseTag: document.getElementById('phase-tag'),
+    phaseTask: document.getElementById('phase-task'),
+    timerTime: document.getElementById('timer-time'),
+    timerCycle: document.getElementById('timer-cycle'),
+    ringProgress: document.getElementById('ring-progress'),
+    ringGlow: document.getElementById('ring-glow'),
+    ringSvg: document.getElementById('timer-ring-svg'),
+    subtaskList: document.getElementById('subtask-list'),
+    btnPlay: document.getElementById('btn-play'),
+    btnPause: document.getElementById('btn-pause'),
+    btnReset: document.getElementById('btn-reset'),
+    btnBackSetup: document.getElementById('btn-back-setup'),
     dots: [
       document.getElementById('dot-1'),
       document.getElementById('dot-2'),
@@ -108,18 +109,18 @@
     ],
 
     // Float Player Widget
-    mediaWidgetSource:  document.getElementById('media-widget-source'),
-    mediaBtnPlay:       document.getElementById('media-btn-play'),
-    mediaVolIcon:       document.getElementById('media-vol-icon'),
-    mediaVolSlider:     document.getElementById('media-vol-slider'),
-    quickWpSelect:      document.getElementById('quick-wp-select'),
+    mediaWidgetSource: document.getElementById('media-widget-source'),
+    mediaBtnPlay: document.getElementById('media-btn-play'),
+    mediaVolIcon: document.getElementById('media-vol-icon'),
+    mediaVolSlider: document.getElementById('media-vol-slider'),
+    quickWpSelect: document.getElementById('quick-wp-select'),
 
     // Completion
-    statTotalTime:      document.getElementById('stat-total-time'),
-    btnNewSession:      document.getElementById('btn-new-session'),
+    statTotalTime: document.getElementById('stat-total-time'),
+    btnNewSession: document.getElementById('btn-new-session'),
 
     // Confetti
-    confettiCanvas:     document.getElementById('confetti-canvas'),
+    confettiCanvas: document.getElementById('confetti-canvas'),
   };
 
   // ── SVG Ring Calculations ─────────────────────────────
@@ -161,7 +162,7 @@
         osc.start(startTime + i * (duration / 1000 + 0.15));
         osc.stop(startTime + i * (duration / 1000 + 0.15) + duration / 1000 + 0.05);
       }
-    } catch (e) {}
+    } catch (e) { }
   }
 
   function playCompletionSound() {
@@ -188,28 +189,28 @@
   // ── Phase Helpers ─────────────────────────────────────
   function getPhaseDuration(phase) {
     switch (phase) {
-      case Phase.FOCUS:      return state.durationFocus;
-      case Phase.BREAK:      return state.durationShortBreak;
+      case Phase.FOCUS: return state.durationFocus;
+      case Phase.BREAK: return state.durationShortBreak;
       case Phase.LONG_BREAK: return state.durationLongBreak;
-      default:               return state.durationFocus;
+      default: return state.durationFocus;
     }
   }
 
   function getPhaseLabel(phase) {
     switch (phase) {
-      case Phase.FOCUS:      return '🎯 Foco Absoluto';
-      case Phase.BREAK:      return '☕ Pausa Curta';
+      case Phase.FOCUS: return '🎯 Foco Absoluto';
+      case Phase.BREAK: return '☕ Pausa Curta';
       case Phase.LONG_BREAK: return '🌿 Pausa Longa';
-      default:               return '🎯 Foco Absoluto';
+      default: return '🎯 Foco Absoluto';
     }
   }
 
   function getGradientId(phase) {
     switch (phase) {
-      case Phase.FOCUS:      return 'url(#ringGradientFocus)';
-      case Phase.BREAK:      return 'url(#ringGradientBreak)';
+      case Phase.FOCUS: return 'url(#ringGradientFocus)';
+      case Phase.BREAK: return 'url(#ringGradientBreak)';
       case Phase.LONG_BREAK: return 'url(#ringGradientLongBreak)';
-      default:               return 'url(#ringGradientFocus)';
+      default: return 'url(#ringGradientFocus)';
     }
   }
 
@@ -478,7 +479,7 @@
   }
 
   // ── Notification and Toast Alert System ────────────────
-  
+
   // Show a beautiful in-app toast notification card
   function showToast(title, desc, type = 'focus', icon = '🔔') {
     if (!dom.toastContainer) return;
@@ -551,8 +552,8 @@
   function updateNotificationBadge(permission) {
     if (!dom.btnRequestNotification) return;
 
-    const status = permission || ( 'Notification' in window ? Notification.permission : 'unsupported');
-    
+    const status = permission || ('Notification' in window ? Notification.permission : 'unsupported');
+
     if (status === 'granted') {
       dom.btnRequestNotification.textContent = '🔕 Alertas Ativos no Desktop';
       dom.btnRequestNotification.classList.add('active');
@@ -604,7 +605,7 @@
     const canvas = document.getElementById('rain-canvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    
+
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
@@ -733,7 +734,7 @@
           e.life = Math.random() * 0.65 + 0.35;
         }
       });
-      
+
       ctx.shadowBlur = 0;
       ctx.globalAlpha = 1;
 
@@ -913,7 +914,7 @@
 
     updateTimerUI();
     updateControlButtons();
-    
+
     // Reload media
     let videoId = null;
     if (state.selectedPresetMusic !== 'silent') {
@@ -1056,6 +1057,11 @@
 
     state.taskName = taskName;
 
+    // Save previous values to check for adjustments
+    const oldDurationFocus = state.durationFocus;
+    const oldDurationShortBreak = state.durationShortBreak;
+    const oldDurationLongBreak = state.durationLongBreak;
+
     const focusVal = parseInt(dom.durationFocus.value, 10);
     const shortVal = parseInt(dom.durationShort.value, 10);
     const longVal = parseInt(dom.durationLong.value, 10);
@@ -1087,11 +1093,26 @@
 
     state.useYoutubeAsWallpaper = dom.chkYtWallpaper.checked;
 
-    state.currentCycle = 1;
-    state.currentPhase = Phase.FOCUS;
-    state.timeRemaining = getPhaseDuration(Phase.FOCUS);
-    state.sessionStartTime = null;
-    state.focusSecondsElapsed = 0;
+    const isNewSession = (state.sessionStartTime === null);
+
+    if (isNewSession) {
+      state.currentCycle = 1;
+      state.currentPhase = Phase.FOCUS;
+      state.timeRemaining = getPhaseDuration(Phase.FOCUS);
+      state.focusSecondsElapsed = 0;
+    } else {
+      // Adjust remaining time proportionally if the duration of the current phase was changed
+      if (state.currentPhase === Phase.FOCUS && state.durationFocus !== oldDurationFocus) {
+        const diff = state.durationFocus - oldDurationFocus;
+        state.timeRemaining = Math.max(0, state.timeRemaining + diff);
+      } else if (state.currentPhase === Phase.BREAK && state.durationShortBreak !== oldDurationShortBreak) {
+        const diff = state.durationShortBreak - oldDurationShortBreak;
+        state.timeRemaining = Math.max(0, state.timeRemaining + diff);
+      } else if (state.currentPhase === Phase.LONG_BREAK && state.durationLongBreak !== oldDurationLongBreak) {
+        const diff = state.durationLongBreak - oldDurationLongBreak;
+        state.timeRemaining = Math.max(0, state.timeRemaining + diff);
+      }
+    }
 
     initRing();
     showScreen('timer');
@@ -1169,6 +1190,11 @@
     dom.btnPause.addEventListener('click', pauseTimer);
     dom.btnReset.addEventListener('click', resetSession);
     dom.btnNewSession.addEventListener('click', onNewSession);
+    dom.btnBackSetup.addEventListener('click', () => {
+      pauseTimer();
+      showScreen('setup');
+      showToast('Painel de Ajustes', 'O timer foi pausado para modificações.', 'alert', '⚙️');
+    });
     document.addEventListener('keydown', onKeyDown);
 
     dom.taskInput.addEventListener('keydown', (e) => {
